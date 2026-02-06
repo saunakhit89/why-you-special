@@ -35,7 +35,7 @@
     .message {
       margin-top: 20px;
       font-size: 20px;
-      line-height: 1.4;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -53,12 +53,19 @@
     </div>
   </div>
 
+  <!-- 🎵 Soft Background Music -->
+  <audio id="bgMusic" loop>
+    <!-- You can replace this with any soft romantic music link -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
   <script>
     // 👉 CHANGE NAME HERE ONLY
-    const name = "Madam Ji"; 
+    const name = "Madam Ji";
     // const name = "Chutku";
 
     let step = 0;
+    let musicStarted = false;
 
     const messages = [
       `Tu meri aadat hai ❤️ ${name}`,
@@ -67,12 +74,22 @@
       `Hamesha muskurate rehna 😊 ${name}`,
       `You are my chutku golu pagli 🥰`,
       `${name}, tu mera parivaar hai 👨‍👩‍👧`,
+      `Dost, main hamesha tumhare saath hoon 🤍`,
+      `Chutku, kabhi bhi zarurat pade toh bina soche bula lena 📞`,
+      `Golu, miss you a lot 💭❤️`,
+      `Hamesha haste rehna, tumhari muskurahat sabse pyaari hai 😊`,
       `Tujhe pareshaan karne ka haq sirf mera hai 😜`,
       `Har galti jo maine ki hai, mujhe maaf kar dena 🙏`,
       `🎁 Surprise!<br><br>Yeh game sirf ${name} ke liye banaya hai 💖`
     ];
 
     function reveal() {
+      // Start music on first tap (mobile-friendly)
+      if (!musicStarted) {
+        document.getElementById("bgMusic").play();
+        musicStarted = true;
+      }
+
       if (step < messages.length) {
         document.getElementById("msg").innerHTML = messages[step];
         step++;
@@ -82,4 +99,3 @@
 
 </body>
 </html>
-
